@@ -71,7 +71,7 @@ function CountUp({ value, format, duration = 1100 }) {
     const t0 = performance.now();
     const ease = (x) => 1 - Math.pow(1 - x, 3);
     const tick = (now) => {
-      const p = Math.min(1, (now - t0) / duration);
+      const p = Math.max(0, Math.min(1, (now - t0) / duration));
       setN(Math.round(value * ease(p)));
       if (p < 1) raf = requestAnimationFrame(tick);
     };

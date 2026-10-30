@@ -43,7 +43,7 @@ function TransparencySection({ data }) {
   );
 }
 
-function ContactsSection({ data, accent, onDonate }) {
+function ContactsSection({ data, accent }) {
   return (
     <section id="contacts" style={{ background: 'var(--cc-hero-bg)', color: '#fff', padding: '80px 0' }}>
       <Container width={1180} style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 48, alignItems: 'center' }} className="cc-split">
@@ -65,7 +65,7 @@ function ContactsSection({ data, accent, onDonate }) {
           borderRadius: 'var(--cc-r-xl)', padding: 28, textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 20, margin: '0 0 6px' }}>Долучитися до збору</p>
           <p className="cc-sm" style={{ color: 'var(--cc-text-on-dark-2)', margin: '0 0 18px' }}>Кожен внесок наближає мету</p>
-          <Button variant={accent} size="lg" icon={<IconHeart />} onClick={onDonate} style={{ width: '100%' }}>Підтримати збір</Button>
+          <Button variant={accent} size="lg" icon={<IconHeart />} data-donate="" style={{ width: '100%' }}>Підтримати збір</Button>
         </div></Reveal>
       </Container>
     </section>
@@ -79,7 +79,7 @@ function Footer({ data }) {
         <div className="cc-split" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 40, alignItems: 'start' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <img src={window.ccRes('logoMark','assets/logo-mark.png')} alt="" style={{ height: 42 }} />
+              <img src={window.ccRes('logoSmall','assets/logo-mark-96.webp')} alt="" loading="lazy" width="38" height="42" style={{ height: 42 }} />
               <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 16, color: '#fff' }}>
                 Благодійний фонд<br /><span style={{ color: 'var(--cc-teal)' }}>«Освіта. Наука. Медицина»</span>
               </span>
@@ -89,20 +89,20 @@ function Footer({ data }) {
             </p>
           </div>
           <div style={{ display: 'flex', gap: 56, flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
               {data.nav.map((n) => (
-                <a key={n.id} href={'#' + n.id} style={{ color: 'var(--cc-text-on-dark-2)', textDecoration: 'none',
-                  fontFamily: 'var(--cc-font-body)', fontSize: 14.5 }}>{n.label}</a>
+                <a key={n.id} href={n.href || '#' + n.id} style={{ color: 'var(--cc-text-on-dark-2)', textDecoration: 'none',
+                  fontFamily: 'var(--cc-font-body)', fontSize: 14.5, minHeight: 44, display: 'flex', alignItems: 'center' }}>{n.label}</a>
               ))}
             </div>
             <a href={'mailto:' + data.fund.email} style={{ color: 'var(--cc-text-on-dark)', textDecoration: 'none',
-              fontFamily: 'var(--cc-font-body)', fontSize: 14.5, display: 'inline-flex', alignItems: 'center', gap: 8, height: 'fit-content' }}>
+              fontFamily: 'var(--cc-font-body)', fontSize: 14.5, display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
               <IconMail size={17} />{data.fund.email}
             </a>
           </div>
         </div>
         <div style={{ height: 1, background: 'rgba(255,255,255,0.10)', margin: '32px 0 20px' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, fontFamily: 'var(--cc-font-body)', fontSize: 12.5 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, fontFamily: 'var(--cc-font-body)', fontSize: 14 }}>
           <span>© 2026 БФ «Освіта. Наука. Медицина». Неприбуткова організація.{data.fund.edrpou ? ' ЄДРПОУ ' + data.fund.edrpou + '.' : ''}</span>
         </div>
       </Container>

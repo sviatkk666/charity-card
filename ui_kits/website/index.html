@@ -15,7 +15,6 @@
   html { scroll-behavior: smooth; }
   image-slot { --is-bg: var(--cc-cream-2); }
   @keyframes ccFade { from { opacity: 0 } to { opacity: 1 } }
-  @keyframes ccBeat { 0%,100% { transform: scale(1) } 14% { transform: scale(1.16) } 28% { transform: scale(1) } 42% { transform: scale(1.1) } 56% { transform: scale(1) } }
   @keyframes ccMeter { from { transform: scaleX(0) } to { transform: scaleX(1) } }
   @keyframes ccPop { from { opacity: 0; transform: translateY(10px) scale(.98) } to { opacity: 1; transform: none } }
   @media (prefers-reduced-motion: no-preference) {
@@ -23,6 +22,21 @@
     .cc-anim .cc-reveal.is-in { opacity: 1; transform: translateY(0); }
     .cc-anim .cc-meter-anim { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .15s; }
     .cc-anim .cc-meter-anim.is-in { transform: scaleX(1); }
+  }
+  .cc-donate { width: min(440px, calc(100vw - 32px)); max-height: 92vh; overflow: auto; padding: 22px; border: 0; color: var(--cc-text);
+    background: var(--cc-cream); border-radius: var(--cc-r-xl); box-shadow: var(--cc-shadow-lg); font-family: var(--cc-font-body); }
+  .cc-donate::backdrop { background: rgba(10,34,54,0.55); backdrop-filter: blur(4px); }
+  .cc-qr { margin: 14px auto 0; max-width: 280px; background: var(--cc-white); border: 1px solid var(--cc-line); border-radius: var(--cc-r-lg); padding: 12px; }
+  .cc-qr-hint { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--cc-text-2); }
+  .cc-bank { display: none; margin-top: 14px; padding: 15px; border-radius: var(--cc-r-pill); background: var(--cc-teal-deep); color: #fff;
+    font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; }
+  .cc-pay-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--cc-line); }
+  .cc-copy { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--cc-line-strong); border-radius: var(--cc-r-sm); background: var(--cc-white);
+    color: var(--cc-blue); font: 700 13px var(--cc-font-body); cursor: pointer; }
+  @media (hover: none) and (pointer: coarse) {
+    .cc-bank { display: block; }
+    .cc-qr { max-width: 150px; }
+    .cc-qr-hint { display: none; }
   }
   .cc-burger { display: none; }
   @media (max-width: 880px) {
@@ -38,7 +52,7 @@
 </style>
 </head>
 <body>
-<div id="root"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FAF7F2"><svg width="86" height="86" viewBox="0 0 24 24" style="animation:ccBeat 1.15s ease-in-out infinite;transform-origin:50% 60%"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z" fill="#2E9E88"/></svg><div style="font-family:Montserrat,Manrope,system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;color:#13548C">Освіта. Наука. Медицина</div></div></div>
+<div id="root"></div>
 
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -46,6 +60,7 @@
 
 <script src="image-slot.js"></script>
 <script src="data.js"></script>
+<script src="donate-dialog.js"></script>
 <script type="text/babel" src="tweaks-panel.jsx"></script>
 <script type="text/babel" src="icons.jsx"></script>
 <script type="text/babel" src="motion.jsx"></script>
@@ -64,7 +79,6 @@ const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
 
 function App() {
   const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
-  const [modal, setModal] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   React.useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -80,19 +94,16 @@ function App() {
   const data = window.CC_DATA;
   const accent = t.ctaColor === 'blue' ? 'primary' : 'donate';
   const motionOn = t.animations !== false && !window.ccHiddenAtLoad;
-  const openModal = () => setModal(true);
 
   return (
     <CCMotionCtx.Provider value={motionOn}>
     <div className={'cc-root' + (motionOn ? ' cc-anim' : '')}>
-      <Header data={data} accent={accent} onDonate={openModal} scrolled={scrolled} />
-      <Hero data={data} accent={accent} heroStyle={t.heroStyle} onDonate={openModal} />
+      <Header data={data} accent={accent} scrolled={scrolled} />
+      <Hero data={data} accent={accent} heroStyle={t.heroStyle} />
       <CollectionSection data={data} />
-      <FundSection data={data} />
-      <TransparencySection data={data} />
-      <ContactsSection data={data} accent={accent} onDonate={openModal} />
+      <ContactsSection data={data} accent={accent} />
       <Footer data={data} />
-      <DonateModal data={data} accent={accent} open={modal} onClose={() => setModal(false)} />
+      <DonateDialog data={data} />
 
       <TweaksPanel>
         <TweakSection label="Hero" />

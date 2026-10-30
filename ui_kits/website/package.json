@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-campaign.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "preact": "^11.1.0",
+    "preact-render-to-string": "^6.8.2"
+  }
+}

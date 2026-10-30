@@ -1,6 +1,6 @@
 /* Charity Card — website content (Ukrainian primary). Текст — з листівки фонду
    (uploads/«листівка повний ткст.docx») та листа ЛНМУ (docs/). Лічильники
-   обнулені до старту збору — оновлюйте raised/donors реальними даними. */
+   приходять із Google-таблиці; null — ще не завантажено або таблиця недоступна (показуємо «—»). */
 window.CC_DATA = {
   fund: {
     name: 'Благодійний фонд',
@@ -10,20 +10,19 @@ window.CC_DATA = {
     email: 'co.cf.esm@gmail.com',
   },
   nav: [
+    { id: 'home',       label: 'Усі збори', href: '../' },
     { id: 'collection', label: 'Про збір' },
-    { id: 'fund',       label: 'Про фонд' },
-    { id: 'transparency', label: 'Прозорість' },
     { id: 'contacts',   label: 'Контакти' },
+    { id: 'docs',       label: 'Документи фонду', href: '../#documents' },
   ],
   campaign: {
-    eyebrow: 'Збір ЛНМУ · активний',
     title: 'Клініка, яка повертає\nобличчя і майбутнє',
     lede: 'Збираємо кошти на сучасну гібридну операційну для розвитку нового напрямку — реконструктивно-пластичної хірургії в Університетській лікарні. Місця, де найскладніші випадки отримають сучасне, професійне та системне лікування в Україні.',
     pledge: 'Це інвестиція у життя. У відновлення. У майбутнє,',
     pledgeSub: 'де кожен захисник має шанс повернути себе.',
     goal: 20000000,
-    raised: 0,
-    donors: 0,
+    raised: null,
+    donors: null,
     partners: [
       'Львівська обласна військова адміністрація',
       'ДНТ «ЛНМУ імені Данила Галицького»',
@@ -31,13 +30,13 @@ window.CC_DATA = {
     ],
   },
   payment: {
+    recipient: 'Благодійна організація “Благодійний Фонд “Освіта. Наука. Медицина””',
     qrLink: 'https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0JHQu9Cw0LPQvtC00ZbQudC90LAg0L7RgNCz0LDQvdGW0LfQsNGG0ZbRjyDigJzQkdC70LDQs9C-0LTRltC50L3QuNC5INCk0L7QvdC0IOKAnNCe0YHQstGW0YLQsC4g0J3QsNGD0LrQsC4g0JzQtdC00LjRhtC40L3QsOKAneKAnQpVQTQ2MzM5NTAwMjYwMDQwMTgzNjc2OTAwMDAwMQpVQUgwCjQ2MjM3NTM4CgoK0JHQu9Cw0LPQvtC00ZbQudC90LjQuSDQstC90LXRgdC-0LoKCg',
     iban: 'UA46 3395 0026 0040 1836 7690 0000 1',
     purpose: 'Благодійний внесок',
   },
   event: {
     badge: 'Благодійний вечір «Простір світла, гідності та підтримки»',
-    date: '3 вересня, 18:00–21:00',
     place: 'Митрополичі сади, Львів',
     items: ['Презентація проєкту', 'Тихий аукціон', 'Нетворкінг'],
   },
@@ -81,7 +80,7 @@ window.fmtUAH = (n) => n.toLocaleString('uk-UA').replace(/,/g, ' ');
 /* Живий лічильник: опублікована Google-таблиця (Файл → Поширити → Опублікувати
    в Інтернеті → CSV). Клієнт редагує клітинки — сайт підтягує цифри при кожному
    завантаженні. Рядки CSV: "зібрано,7000000" / "донорів,123" / "мета,20000000".
-   Поки URL порожній — використовуються значення з campaign вище. */
+   Поки URL порожній або таблиця недоступна — лічильник показує «—». */
 window.CC_COUNTER_URL = 'https://docs.google.com/spreadsheets/d/1jUE3GGPf1uSFrB3O_COGFaY2UTLOVXgA3bDTDiEaEQU/gviz/tq?tqx=out:csv';
 window.ccLoadCounter = async () => {
   if (!window.CC_COUNTER_URL) return;
@@ -108,5 +107,5 @@ window.ccLoadCounter();
 /* Resolve an asset: use the inlined blob (standalone bundle) when present,
    otherwise fall back to the relative path (live/dev). */
 window.ccRes = (id, path) => (window.__resources && window.__resources[id]) || path;
-/* Resolve a fund document in docs/ from either the root page or the nested dev page. */
-window.ccDoc = (file) => (location.pathname.includes('/ui_kits/') ? '../../docs/' : 'docs/') + file;
+/* Resolve a fund document in docs/ from the campaign page (one level below root) or the nested dev page. */
+window.ccDoc = (file) => (location.pathname.includes('/ui_kits/') ? '../../docs/' : '../docs/') + file;

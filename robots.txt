@@ -1,2 +1,10 @@
 User-agent: *
-Disallow: /
+Disallow: /ui_kits/
+Disallow: /preview/
+Disallow: /uploads/
+Disallow: /scrap/
+Disallow: /HANDOFF.md
+Disallow: /README.md
+Disallow: /SKILL.md
+
+Sitemap: https://esmfund.org/sitemap.xml

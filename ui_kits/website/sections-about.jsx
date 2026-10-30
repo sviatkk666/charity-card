@@ -41,7 +41,7 @@ function CollectionSection({ data }) {
             </div></Reveal>
           </div>
           <Reveal delay={160}><figure style={{ margin: 0 }}>
-            <img src={window.ccRes('premisesCurrent', 'assets/premises-current.jpg')}
+            <img src={window.ccRes('premisesCurrent', 'assets/premises-current.webp')} loading="lazy" width="960" height="540"
               alt="Поточний стан приміщення майбутньої клініки"
               style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 18, boxShadow: 'var(--cc-shadow-md)' }} />
             <figcaption className="cc-caption" style={{ marginTop: 10 }}>Поточний стан приміщення майбутньої клініки</figcaption>
@@ -56,7 +56,7 @@ function CollectionSection({ data }) {
                 color: 'var(--cc-teal-deep)', display: 'grid', placeItems: 'center', marginBottom: 16 }}>
                 {[<IconActivity size={22} />, <IconHeart size={22} />, <IconAtom size={22} />][i]}
               </div>
-              <h3 className="cc-h4" style={{ margin: '0 0 8px' }}>{w.h}</h3>
+              <h2 className="cc-h4" style={{ margin: '0 0 8px' }}>{w.h}</h2>
               <p className="cc-body" style={{ margin: 0, fontSize: 15.5 }}>{w.p}</p>
             </article></Reveal>
           ))}
@@ -65,7 +65,7 @@ function CollectionSection({ data }) {
         {/* What the new operating room will enable — leaflet checklist */}
         {data.capabilities ? (
           <Reveal><div style={{ marginTop: 64 }}>
-            <h3 className="cc-h3" style={{ margin: 0 }}>Це дозволить</h3>
+            <h2 className="cc-h3" style={{ margin: 0 }}>Це дозволить</h2>
             <ul className="cc-split" style={{ listStyle: 'none', padding: 0, margin: '24px 0 0',
               display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
               {data.capabilities.map((s) => (

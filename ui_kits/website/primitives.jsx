@@ -1,6 +1,6 @@
 /* Charity Card — reusable primitives */
 
-function Button({ variant = 'primary', size = 'md', icon, iconRight, children, onClick, style, type }) {
+function Button({ variant = 'primary', size = 'md', icon, iconRight, children, onClick, style, type, ...rest }) {
   const base = {
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
     fontFamily: 'var(--cc-font-body)', fontWeight: 700, lineHeight: 1,
@@ -27,7 +27,7 @@ function Button({ variant = 'primary', size = 'md', icon, iconRight, children, o
     background: variant === 'secondary' ? 'var(--cc-blue-soft)' : (variant === 'ghost' ? 'var(--cc-n50)' : (variant === 'onDark' ? 'rgba(255,255,255,0.18)' : variants[variant].background)),
   } : {};
   return (
-    <button type={type || 'button'} onClick={onClick}
+    <button {...rest} type={type || 'button'} onClick={onClick}
       onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       style={{ ...base, ...sizes[size], ...variants[variant], ...hoverStyle, ...style }}>
       {icon ? React.cloneElement(icon, { size: size === 'sm' ? 15 : 17 }) : null}
@@ -55,24 +55,28 @@ function Badge({ children, tone = 'teal', dot }) {
 }
 
 function Meter({ raised, goal, dark }) {
-  const pct = Math.min(100, Math.round((raised / goal) * 100));
+  const known = raised !== null && raised !== undefined;
+  const share = known ? raised / goal : 0;
+  const pct = Math.min(100, Math.round(share * 100));
   const [trackRef, fillIn] = useInView();
   return (
     <div style={{ fontFamily: 'var(--cc-font-body)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 9 }}>
         <span className="cc-num" style={{ fontSize: 28, color: dark ? '#fff' : 'var(--cc-blue)' }}>
-          <CountUp value={raised} /> <span style={{ fontSize: 14, fontWeight: 600, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>грн</span>
+          {known ? <CountUp value={raised} /> : '—'} <span style={{ fontSize: 14, fontWeight: 600, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>грн</span>
         </span>
-        <span className="cc-num" style={{ fontSize: 16, color: 'var(--cc-teal)' }}><CountUp value={pct} format={(v) => v + '%'} /></span>
+        {known ? (
+          <span className="cc-num" style={{ fontSize: 16, color: 'var(--cc-teal-deep)' }}>
+            {share > 0 && share < 0.01 ? 'менше 1%' : <CountUp value={pct} format={(v) => v + '%'} />}
+          </span>
+        ) : null}
       </div>
       <div ref={trackRef} style={{ height: 14, background: dark ? 'rgba(255,255,255,0.14)' : 'var(--cc-meter-track)', borderRadius: 99, overflow: 'hidden' }}>
         <div className={'cc-meter-anim' + (fillIn ? ' is-in' : '')}
-          style={{ height: '100%', width: pct + '%', background: 'var(--cc-meter-fill)', borderRadius: 99 }} />
+          style={{ height: '100%', width: pct + '%', minWidth: share > 0 ? 14 : 0, background: 'var(--cc-meter-fill)', borderRadius: 99 }} />
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 9, fontSize: 13.5,
-        color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>
-        <span>мета {window.fmtUAH(goal)} грн</span>
-        <span>залишилось {window.fmtUAH(goal - raised)} грн</span>
+      <div style={{ marginTop: 9, fontSize: 14, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>
+        мета {window.fmtUAH(goal)} грн
       </div>
     </div>
   );
