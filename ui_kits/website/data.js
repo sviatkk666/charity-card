@@ -34,7 +34,7 @@ window.CC_DATA = {
     ],
   },
   payment: {
-    recipient: 'Благодійна організація «Благодійний Фонд «Освіта. Наука. Медицина»»',
+    recipient: 'Благодійна організація "Благодійний Фонд "Освіта. Наука. Медицина""',
     qrLink: 'https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0JHQu9Cw0LPQvtC00ZbQudC90LAg0L7RgNCz0LDQvdGW0LfQsNGG0ZbRjyDCq9CR0LvQsNCz0L7QtNGW0LnQvdC40Lkg0KTQvtC90LQgwqvQntGB0LLRltGC0LAuINCd0LDRg9C60LAuINCc0LXQtNC40YbQuNC90LDCu8K7ClVBNDYzMzk1MDAyNjAwNDAxODM2NzY5MDAwMDAxClVBSDAKNDYyMzc1MzgKCgrQkdC70LDQs9C-0LTRltC50L3QuNC5INCy0L3QtdGB0L7QuiDQtNC70Y8g0LfQtNGW0LnRgdC90LXQvdC90Y8g0YHRgtCw0YLRg9GC0L3QvtGXINC00ZbRj9C70YzQvdC-0YHRgtGWINCR0LvQsNCz0L7QtNGW0LnQvdC-0LPQviDRhNC-0L3QtNGDCgo',
     iban: 'UA46 3395 0026 0040 1836 7690 0000 1',
     purpose: 'Благодійний внесок для здійснення статутної діяльності Благодійного фонду',
@@ -88,7 +88,7 @@ window.CC_DATA = {
   fundAbout: {
     mission: 'Підтримувати освіту, науку та медицину — щоб лікарі мали сучасні умови, а пацієнти — шанс на повне відновлення.',
     statutePoints: [
-      'Неприбуткова організація — усі кошти спрямовуються на статутні цілі.',
+      'Благодійна організація — усі кошти спрямовуються на статутні цілі.',
       'Прозора звітність за кожним збором та закупівлею.',
       'Співпраця з ЛНМУ та Університетською лікарнею.',
     ],
@@ -108,7 +108,7 @@ window.CC_DATA = {
       if (b === 1) return 'донор';
       return b >= 2 && b <= 4 ? 'донори' : 'донорів';
     },
-    cardNote: 'Неприбуткова організація. Кошти спрямовуються виключно на створення клініки.',
+    cardNote: 'Благодійна організація. Кошти спрямовуються виключно на створення клініки.',
     fundDocs: 'Документи фонду',
     currency: 'грн',
     money: (s) => s + ' грн',
@@ -126,7 +126,7 @@ window.CC_DATA = {
     footerName: 'Благодійний фонд',
     footerNameAccent: '«Освіта. Наука. Медицина»',
     footerText: 'Підтримуємо освіту, науку та медицину задля сучасної допомоги пацієнтам і відновлення життя.',
-    copyright: '© 2026 БФ «Освіта. Наука. Медицина». Неприбуткова організація. ЄДРПОУ 46237538.',
+    copyright: '© 2026 БФ «Освіта. Наука. Медицина». Благодійна організація. ЄДРПОУ 46237538.',
     pay: {
       title: 'Підтримати збір',
       close: 'Закрити',

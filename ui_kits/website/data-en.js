@@ -56,7 +56,7 @@
     fundAbout: {
       mission: 'We support education, science and medicine — so that doctors have modern conditions to work in, and patients have a chance at full recovery.',
       statutePoints: [
-        'Non-profit organization — all funds go to the purposes set out in our charter.',
+        'Charity organization — all funds go to the purposes set out in our charter.',
         'Transparent reporting on every campaign and every purchase.',
         'Partnership with LNMU and its University Hospital.',
       ],
@@ -70,7 +70,7 @@
       aboutBtn: 'About the campaign',
       cardPayLine: 'Donate in UAH, USD or EUR',
       donors: (n) => (n === 1 ? 'donor' : 'donors'),
-      cardNote: 'Non-profit organization. Every donation goes solely to building the clinic.',
+      cardNote: 'Charity organization. Every donation goes solely to building the clinic.',
       fundDocs: 'Foundation documents',
       currency: 'UAH',
       money: (s) => s + ' UAH',
@@ -88,7 +88,7 @@
       footerName: 'Charity Foundation',
       footerNameAccent: '“Education. Science. Medicine”',
       footerText: 'We support education, science and medicine — for modern patient care and lives restored.',
-      copyright: '© 2026 Charity Foundation “Education. Science. Medicine”. Non-profit organization. EDRPOU code 46237538.',
+      copyright: '© 2026 Charity Foundation “Education. Science. Medicine”. Charity organization. EDRPOU code 46237538.',
       pay: {
         title: 'Donate',
         close: 'Close',
