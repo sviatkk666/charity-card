@@ -101,7 +101,6 @@
         recipient: 'Recipient',
         edrpou: 'EDRPOU code',
         purpose: 'Payment purpose',
-        qrLinkHint: 'Scan to open these details on your phone and copy them from there.',
         foreignHint: 'International wire transfer (SWIFT). Enter the details exactly as shown below.',
         beneficiary: 'Beneficiary',
         address: 'Beneficiary address',

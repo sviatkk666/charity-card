@@ -1,6 +1,6 @@
 /* Вікно оплати без залежності від React: працює одразу після завантаження HTML.
    Посилання: #donate — вкладка за замовчуванням; #donate-uah / #donate-usd / #donate-eur —
-   вікно відкривається одразу на потрібній валюті (на ці посилання ведуть QR у вкладках USD / EUR). */
+   вікно відкривається одразу на потрібній валюті. */
 (function () {
   function dlg() { return document.getElementById('cc-donate'); }
   function open() {

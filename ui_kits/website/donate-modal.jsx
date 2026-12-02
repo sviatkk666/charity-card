@@ -41,12 +41,6 @@ function DonateSwift({ data, t, cur }) {
   const acc = f.accounts[cur];
   return (
     <div>
-      {window.CC_QR && window.CC_QR[cur] ? (
-        <div>
-          <div className="cc-qr" dangerouslySetInnerHTML={{ __html: window.CC_QR[cur] }} />
-          <p className="cc-qr-hint">{t.qrLinkHint}</p>
-        </div>
-      ) : null}
       <p className="cc-pay-note">{t.foreignHint}</p>
       <DonateRow t={t} label={t.beneficiary} value={f.beneficiary} />
       <DonateRow t={t} label={'IBAN (' + cur.toUpperCase() + ')'} value={acc.iban} />

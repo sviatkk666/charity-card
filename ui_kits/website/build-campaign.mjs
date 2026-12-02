@@ -5,7 +5,6 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
-import QRCode from 'qrcode';
 
 const TMP = 'node_modules/.campaign-build';
 const COMPONENTS = ['icons.jsx', 'motion.jsx', 'primitives.jsx', 'header-hero.jsx',
@@ -67,14 +66,6 @@ const OUT = P.out;
 const source = P.data.concat(COMPONENTS).map(read).join('\n');
 /* Шляхи збірки: ресурси й документи лежать у корені сайту (../ або ../../). */
 const paths = `window.CC_ROOT = '${P.root}';\nwindow.ccRes = (id, path) => '${P.root}' + path;\n`;
-/* QR у вкладках USD / EUR: ведуть на цю ж сторінку з відкритою вкладкою (#donate-usd / #donate-eur).
-   Вікно оплати не гідратується, тож QR потрібні лише в стартовому HTML (серверний рендер). */
-const qr = {};
-for (const cur of ['usd', 'eur']) {
-  qr[cur] = (await QRCode.toString(`${SITE}${P.path}#donate-${cur}`, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }))
-    .replace('<svg ', `<svg role="img" aria-label="QR: ${SITE}${P.path}#donate-${cur}" `);
-}
-const serverPaths = paths + `window.CC_QR = ${JSON.stringify(qr)};\n`;
 mkdirSync(TMP, { recursive: true });
 mkdirSync(OUT, { recursive: true });
 
@@ -97,7 +88,7 @@ import React from 'react';
 import { render as renderToString } from 'react-dom/server';
 const renderToStaticMarkup = renderToString;
 ${source}
-${serverPaths}
+${paths}
 ${App}
 export const html = () => renderToString(<App />);
 export const dialog = () => renderToStaticMarkup(<DonateDialog data={window.CC_DATA} />);
