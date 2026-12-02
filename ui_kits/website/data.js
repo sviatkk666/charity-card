@@ -131,7 +131,7 @@ window.CC_DATA = {
       close: 'Закрити',
       tabsLabel: 'Валюта переказу',
       tabs: ['uah', 'usd', 'eur'],
-      tabNames: { uah: 'UAH · Україна', usd: 'USD', eur: 'EUR' },
+      tabNames: { uah: 'UAH', usd: 'USD', eur: 'EUR' },
       openBank: 'Відкрити в застосунку банку',
       qrAlt: 'QR-код для благодійного внеску',
       qrHint: 'Відскануйте QR камерою або в застосунку свого банку.',

@@ -94,7 +94,7 @@
         close: 'Close',
         tabsLabel: 'Transfer currency',
         tabs: ['usd', 'eur', 'uah'],
-        tabNames: { usd: 'USD', eur: 'EUR', uah: 'UAH · Ukraine' },
+        tabNames: { usd: 'USD', eur: 'EUR', uah: 'UAH' },
         openBank: 'Open in your banking app',
         qrAlt: 'QR code for a charitable donation',
         qrHint: 'For Ukrainian banks: scan the QR code with your camera or banking app.',
