@@ -44,15 +44,16 @@ function TransparencySection({ data }) {
 }
 
 function ContactsSection({ data, accent }) {
+  const ui = data.ui;
   return (
     <section id="contacts" style={{ background: 'var(--cc-hero-bg)', color: '#fff', padding: '80px 0' }}>
       <Container width={1180} style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 48, alignItems: 'center' }} className="cc-split">
         <div>
           <Reveal>
-          <Eyebrow style={{ color: 'var(--cc-teal)' }}>Контакти</Eyebrow>
-          <h2 className="cc-h2" style={{ color: '#fff', margin: '12px 0 0' }}>Маєте питання чи хочете долучитися?</h2>
+          <Eyebrow style={{ color: 'var(--cc-teal)' }}>{ui.contactsEyebrow}</Eyebrow>
+          <h2 className="cc-h2" style={{ color: '#fff', margin: '12px 0 0' }}>{ui.contactsTitle}</h2>
           <p className="cc-body-lg" style={{ color: 'var(--cc-text-on-dark)', margin: '16px 0 0', maxWidth: 520 }}>
-            Напишіть нам — відповімо щодо збору, партнерства або звітності.
+            {ui.contactsText}
           </p>
           <a href={'mailto:' + data.fund.email} style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginTop: 26,
             background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 'var(--cc-r-pill)',
@@ -63,9 +64,9 @@ function ContactsSection({ data, accent }) {
         </div>
         <Reveal delay={130}><div style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
           borderRadius: 'var(--cc-r-xl)', padding: 28, textAlign: 'center' }}>
-          <p style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 20, margin: '0 0 6px' }}>Долучитися до збору</p>
-          <p className="cc-sm" style={{ color: 'var(--cc-text-on-dark-2)', margin: '0 0 18px' }}>Кожен внесок наближає мету</p>
-          <Button variant={accent} size="lg" icon={<IconHeart />} data-donate="" style={{ width: '100%' }}>Підтримати збір</Button>
+          <p style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 20, margin: '0 0 6px' }}>{ui.joinTitle}</p>
+          <p className="cc-sm" style={{ color: 'var(--cc-text-on-dark-2)', margin: '0 0 18px' }}>{ui.joinText}</p>
+          <Button variant={accent} size="lg" icon={<IconHeart />} data-donate="" style={{ width: '100%' }}>{ui.donate}</Button>
         </div></Reveal>
       </Container>
     </section>
@@ -73,6 +74,7 @@ function ContactsSection({ data, accent }) {
 }
 
 function Footer({ data }) {
+  const ui = data.ui;
   return (
     <footer style={{ background: 'var(--cc-ink)', color: 'var(--cc-text-on-dark-2)', padding: '48px 0 40px' }}>
       <Container width={1180}>
@@ -81,11 +83,11 @@ function Footer({ data }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <img src={window.ccRes('logoSmall','assets/logo-mark-96.webp')} alt="" loading="lazy" width="38" height="42" style={{ height: 42 }} />
               <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 16, color: '#fff' }}>
-                Благодійний фонд<br /><span style={{ color: 'var(--cc-teal)' }}>«Освіта. Наука. Медицина»</span>
+                {ui.footerName}<br /><span style={{ color: 'var(--cc-teal)' }}>{ui.footerNameAccent}</span>
               </span>
             </div>
             <p className="cc-sm" style={{ color: 'var(--cc-text-on-dark-2)', margin: '16px 0 0', maxWidth: 420 }}>
-              Підтримуємо освіту, науку та медицину задля сучасної допомоги пацієнтам і відновлення життя.
+              {ui.footerText}
             </p>
           </div>
           <div style={{ display: 'flex', gap: 56, flexWrap: 'wrap' }}>
@@ -103,7 +105,7 @@ function Footer({ data }) {
         </div>
         <div style={{ height: 1, background: 'rgba(255,255,255,0.10)', margin: '32px 0 20px' }} />
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, fontFamily: 'var(--cc-font-body)', fontSize: 14 }}>
-          <span>© 2026 БФ «Освіта. Наука. Медицина». Неприбуткова організація.{data.fund.edrpou ? ' ЄДРПОУ ' + data.fund.edrpou + '.' : ''}</span>
+          <span>{ui.copyright}</span>
         </div>
       </Container>
     </footer>

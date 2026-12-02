@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://esmfund.org/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://esmfund.org/zbir-lnmu/</loc><lastmod>2026-10-31</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://esmfund.org/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://esmfund.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esmfund.org/en/"/></url>
+  <url><loc>https://esmfund.org/en/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://esmfund.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esmfund.org/en/"/></url>
+  <url><loc>https://esmfund.org/zbir-lnmu/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://esmfund.org/zbir-lnmu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esmfund.org/en/zbir-lnmu/"/></url>
+  <url><loc>https://esmfund.org/en/zbir-lnmu/</loc><lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://esmfund.org/zbir-lnmu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://esmfund.org/en/zbir-lnmu/"/></url>
 </urlset>

@@ -22,13 +22,13 @@ function ImageSlot({ id, ratio, label, placeholder, src }) {
 }
 
 function CollectionSection({ data }) {
-  const why = data.why;
+  const why = data.why, ui = data.ui;
   return (
     <section id="collection" style={{ background: 'var(--cc-cream)', padding: '88px 0' }}>
       <Container width={1180}>
         <div className="cc-split" style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: 56, alignItems: 'center' }}>
           <div>
-            <Reveal><SectionHead eyebrow="Про збір" title={why[0].h} intro={why[0].p} /></Reveal>
+            <Reveal><SectionHead eyebrow={ui.aboutEyebrow} title={why[0].h} intro={why[0].p} /></Reveal>
             <Reveal delay={120}><div style={{ display: 'flex', gap: 12, marginTop: 24, flexWrap: 'wrap' }}>
               {data.campaign.partners.map((p) => (
                 <span key={p} style={{ flex: '1 1 220px', display: 'flex', gap: 10, alignItems: 'flex-start',
@@ -42,14 +42,14 @@ function CollectionSection({ data }) {
           </div>
           <Reveal delay={160}><figure style={{ margin: 0 }}>
             <img src={window.ccRes('premisesCurrent', 'assets/premises-current.webp')} loading="lazy" width="960" height="540"
-              alt="Поточний стан приміщення майбутньої клініки"
+              alt={ui.premises}
               style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 18, boxShadow: 'var(--cc-shadow-md)' }} />
-            <figcaption className="cc-caption" style={{ marginTop: 10 }}>Поточний стан приміщення майбутньої клініки</figcaption>
+            <figcaption className="cc-caption" style={{ marginTop: 10 }}>{ui.premises}</figcaption>
           </figure></Reveal>
         </div>
 
         <div className="cc-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 18, marginTop: 64 }}>
-          {why.slice(1).concat([{ h: 'Куди підуть кошти', p: 'Високотехнологічне обладнання операційного блоку, мікрохірургічні системи, сучасний інфекційний контроль і безпечні умови для надскладних втручань.' }]).map((w, i) => (
+          {why.slice(1).concat([ui.fundsGo]).map((w, i) => (
             <Reveal key={i} delay={i * 90}><article style={{ background: 'var(--cc-white)', border: '1px solid var(--cc-line)',
               borderRadius: 'var(--cc-r-lg)', padding: 24, boxShadow: 'var(--cc-shadow-sm)', height: '100%', boxSizing: 'border-box' }}>
               <div style={{ width: 44, height: 44, borderRadius: 'var(--cc-r-md)', background: 'var(--cc-teal-soft)',
@@ -65,7 +65,7 @@ function CollectionSection({ data }) {
         {/* What the new operating room will enable — leaflet checklist */}
         {data.capabilities ? (
           <Reveal><div style={{ marginTop: 64 }}>
-            <h2 className="cc-h3" style={{ margin: 0 }}>Це дозволить</h2>
+            <h2 className="cc-h3" style={{ margin: 0 }}>{ui.capabilitiesTitle}</h2>
             <ul className="cc-split" style={{ listStyle: 'none', padding: 0, margin: '24px 0 0',
               display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
               {data.capabilities.map((s) => (

@@ -30,10 +30,20 @@
   .cc-donate { width: min(440px, calc(100vw - 32px)); max-height: 92vh; overflow: auto; padding: 22px; border: 0; color: var(--cc-text);
     background: var(--cc-cream); border-radius: var(--cc-r-xl); box-shadow: var(--cc-shadow-lg); font-family: var(--cc-font-body); }
   .cc-donate::backdrop { background: rgba(10,34,54,0.55); backdrop-filter: blur(4px); }
+  .cc-qr svg { display: block; width: 100%; height: auto; }
   .cc-qr { margin: 14px auto 0; max-width: 280px; background: var(--cc-white); border: 1px solid var(--cc-line); border-radius: var(--cc-r-lg); padding: 12px; }
   .cc-qr-hint { margin: 10px 0 0; text-align: center; font-size: 14px; color: var(--cc-text-2); }
   .cc-bank { display: none; margin-top: 14px; padding: 15px; border-radius: var(--cc-r-pill); background: var(--cc-teal-deep); color: #fff;
     font-weight: 700; font-size: 16px; text-align: center; text-decoration: none; }
+  .cc-tabs { display: flex; gap: 4px; margin-top: 14px; padding: 4px; background: var(--cc-n100); border-radius: var(--cc-r-pill); }
+  .cc-tabs button { flex: 1 1 auto; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--cc-r-pill); background: transparent; cursor: pointer;
+    font: 700 14px var(--cc-font-body); color: var(--cc-text-2); white-space: nowrap; }
+  .cc-tabs button[aria-selected="true"] { background: var(--cc-white); color: var(--cc-text); box-shadow: var(--cc-shadow-sm); }
+  .cc-pay-note { margin: 14px 0 6px; font-size: 14px; line-height: 1.5; color: var(--cc-text-2); }
+  .cc-lang { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; margin-left: 8px; border: 1px solid var(--cc-line-strong);
+    border-radius: var(--cc-r-pill); font: 700 13.5px var(--cc-font-body); color: var(--cc-text); text-decoration: none; }
+  .cc-lang:hover { background: var(--cc-n50); }
+  @media (max-width: 880px) { .cc-lang { margin-left: auto; } }
   .cc-pay-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--cc-line); }
   .cc-copy { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--cc-line-strong); border-radius: var(--cc-r-sm); background: var(--cc-white);
     color: var(--cc-blue); font: 700 13px var(--cc-font-body); cursor: pointer; }

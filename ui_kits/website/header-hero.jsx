@@ -2,6 +2,7 @@
 
 function Header({ data, accent, scrolled }) {
   const [open, setOpen] = React.useState(false);
+  const ui = data.ui, alt = data.altLang;
   return (
     <header style={{
       position: 'sticky', top: 0, zIndex: 50,
@@ -14,8 +15,8 @@ function Header({ data, accent, scrolled }) {
         <a href="../" style={{ display: 'flex', alignItems: 'center', gap: 11, textDecoration: 'none' }}>
           <img src={window.ccRes('logoSmall','assets/logo-mark-96.webp')} alt="" width="36" height="40" style={{ height: 40 }} />
           <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05 }}>
-            <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 700, fontSize: 13, color: 'var(--cc-text-2)' }}>Благодійний фонд</span>
-            <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 15, color: 'var(--cc-blue)' }}>Освіта · Наука · Медицина</span>
+            <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 700, fontSize: 13, color: 'var(--cc-text-2)' }}>{ui.brandTop}</span>
+            <span style={{ fontFamily: 'var(--cc-font-head)', fontWeight: 800, fontSize: 15, color: 'var(--cc-blue)' }}>{ui.brandName}</span>
           </span>
         </a>
         <nav className="cc-desk-nav" style={{ display: 'flex', gap: 4, marginLeft: 'auto' }}>
@@ -27,11 +28,12 @@ function Header({ data, accent, scrolled }) {
                onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}>{n.label}</a>
           ))}
         </nav>
+        {alt ? <a href={alt.href} hrefLang={alt.code} lang={alt.code} title={alt.title} className="cc-lang">{alt.label}</a> : null}
         <div className="cc-desk-nav" style={{ marginLeft: 8 }}>
-          <Button variant={accent} size="sm" icon={<IconHeart />} data-donate="">Підтримати збір</Button>
+          <Button variant={accent} size="sm" icon={<IconHeart />} data-donate="">{ui.donate}</Button>
         </div>
-        <button className="cc-burger" aria-label={open ? 'Закрити меню' : 'Відкрити меню'} aria-expanded={open} onClick={() => setOpen(!open)} style={{
-          display: 'none', marginLeft: 'auto', background: 'none', border: 'none', color: 'var(--cc-text)', cursor: 'pointer', padding: 9 }}>
+        <button className="cc-burger" aria-label={open ? ui.closeMenu : ui.openMenu} aria-expanded={open} onClick={() => setOpen(!open)} style={{
+          display: 'none', marginLeft: 0, background: 'none', border: 'none', color: 'var(--cc-text)', cursor: 'pointer', padding: 9 }}>
           {open ? <IconX size={26} /> : <IconMenu size={26} />}
         </button>
       </Container>
@@ -43,7 +45,7 @@ function Header({ data, accent, scrolled }) {
                 fontFamily: 'var(--cc-font-body)', fontWeight: 600, fontSize: 16, color: 'var(--cc-text)',
                 textDecoration: 'none', padding: '11px 6px', borderBottom: '1px solid var(--cc-line)' }}>{n.label}</a>
             ))}
-            <Button variant={accent} icon={<IconHeart />} data-donate="" onClick={() => setOpen(false)} style={{ marginTop: 10 }}>Підтримати збір</Button>
+            <Button variant={accent} icon={<IconHeart />} data-donate="" onClick={() => setOpen(false)} style={{ marginTop: 10 }}>{ui.donate}</Button>
           </Container>
         </div>
       )}
@@ -51,16 +53,8 @@ function Header({ data, accent, scrolled }) {
   );
 }
 
-/* 1 донор, 2 донори, 5 донорів, 21 донор */
-const ccDonorsWord = (n) => {
-  const a = Math.abs(n) % 100, b = a % 10;
-  if (a > 10 && a < 20) return 'донорів';
-  if (b === 1) return 'донор';
-  return b >= 2 && b <= 4 ? 'донори' : 'донорів';
-};
-
 function DonationCard({ data, accent, dark }) {
-  const c = data.campaign;
+  const c = data.campaign, ui = data.ui;
   const surface = dark ? {
     background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.16)',
     backdropFilter: 'blur(8px)', color: '#fff',
@@ -69,22 +63,22 @@ function DonationCard({ data, accent, dark }) {
   };
   return (
     <div style={{ borderRadius: 'var(--cc-r-xl)', padding: 22, ...surface }}>
-      <Meter raised={c.raised} goal={c.goal} dark={dark} />
+      <Meter raised={c.raised} goal={c.goal} dark={dark} ui={ui} />
       <div style={{ height: 1, background: dark ? 'rgba(255,255,255,0.14)' : 'var(--cc-line)', margin: '18px 0' }} />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-        <span style={{ fontFamily: 'var(--cc-font-body)', fontWeight: 700, fontSize: 14, color: dark ? '#EAF1F6' : 'var(--cc-text)' }}>Переказ за QR — у будь-якому банку</span>
+        <span style={{ fontFamily: 'var(--cc-font-body)', fontWeight: 700, fontSize: 14, color: dark ? '#EAF1F6' : 'var(--cc-text)' }}>{ui.cardPayLine}</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>
-          <IconUsers size={15} />{c.donors === null ? '—' : window.fmtUAH(c.donors)} {ccDonorsWord(c.donors)}
+          <IconUsers size={15} />{c.donors === null ? '—' : window.fmtUAH(c.donors)} {ui.donors(c.donors)}
         </span>
       </div>
       <Button variant={accent} size="lg" icon={<IconHeart />} data-donate=""
         style={{ width: '100%' }}>
-        Підтримати збір
+        {ui.donate}
       </Button>
       <p style={{ margin: '12px 2px 0', fontFamily: 'var(--cc-font-body)', fontSize: 14, lineHeight: 1.5,
         color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)', display: 'flex', gap: 7 }}>
         <IconShield size={26} style={{ flex: 'none', marginTop: -2 }} />
-        <span>Неприбуткова організація. Кошти спрямовуються виключно на створення клініки. <a href="../#documents" style={{ color: 'inherit' }}>Документи фонду</a></span>
+        <span>{ui.cardNote} <a href="../#documents" style={{ color: 'inherit' }}>{ui.fundDocs}</a></span>
       </p>
     </div>
   );
@@ -122,12 +116,12 @@ function Hero({ data, accent, heroStyle }) {
               color: dark ? 'var(--cc-text-on-dark)' : 'var(--cc-text-2)', marginTop: 4 }}>{c.pledgeSub}</span> : null}
           </p></Reveal>
           <Reveal delay={300}><div style={{ display: 'flex', gap: 12, marginTop: 28, flexWrap: 'wrap' }}>
-            <Button variant={accent} size="lg" icon={<IconHeart />} data-donate="">Підтримати збір</Button>
+            <Button variant={accent} size="lg" icon={<IconHeart />} data-donate="">{data.ui.donate}</Button>
             <Button variant={dark ? 'onDark' : 'secondary'} size="lg" iconRight={<IconArrow />}
               onClick={() => {
                 const el = document.getElementById('collection');
                 if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
-              }}>Про збір</Button>
+              }}>{data.ui.aboutBtn}</Button>
           </div></Reveal>
         </div>
         <Reveal delay={240} className="cc-hero-card"><DonationCard data={data} accent={accent} dark={dark} /></Reveal>

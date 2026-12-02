@@ -54,7 +54,7 @@ function Badge({ children, tone = 'teal', dot }) {
   );
 }
 
-function Meter({ raised, goal, dark }) {
+function Meter({ raised, goal, dark, ui }) {
   const known = raised !== null && raised !== undefined;
   const share = known ? raised / goal : 0;
   const pct = Math.min(100, Math.round(share * 100));
@@ -63,11 +63,11 @@ function Meter({ raised, goal, dark }) {
     <div style={{ fontFamily: 'var(--cc-font-body)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 9 }}>
         <span className="cc-num" style={{ fontSize: 28, color: dark ? '#fff' : 'var(--cc-blue)' }}>
-          {known ? <CountUp value={raised} /> : '—'} <span style={{ fontSize: 14, fontWeight: 600, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>грн</span>
+          {known ? <CountUp value={raised} /> : '—'} <span style={{ fontSize: 14, fontWeight: 600, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>{ui.currency}</span>
         </span>
         {known ? (
           <span className="cc-num" style={{ fontSize: 16, color: 'var(--cc-teal-deep)' }}>
-            {share > 0 && share < 0.01 ? 'менше 1%' : <CountUp value={pct} format={(v) => v + '%'} />}
+            {share > 0 && share < 0.01 ? ui.underOnePct : <CountUp value={pct} format={(v) => v + '%'} />}
           </span>
         ) : null}
       </div>
@@ -76,7 +76,7 @@ function Meter({ raised, goal, dark }) {
           style={{ height: '100%', width: pct + '%', minWidth: share > 0 ? 14 : 0, background: 'var(--cc-meter-fill)', borderRadius: 99 }} />
       </div>
       <div style={{ marginTop: 9, fontSize: 14, color: dark ? 'var(--cc-text-on-dark-2)' : 'var(--cc-text-3)' }}>
-        мета {window.fmtUAH(goal)} грн
+        {ui.goal(window.fmtUAH(goal))}
       </div>
     </div>
   );

@@ -2,6 +2,10 @@
    (uploads/«листівка повний ткст.docx») та листа ЛНМУ (docs/). Лічильники
    приходять із Google-таблиці; null — ще не завантажено або таблиця недоступна (показуємо «—»). */
 window.CC_DATA = {
+  lang: 'uk',
+  locale: 'uk-UA',
+  /* Перемикач мови: шлях до тієї ж сторінки іншою мовою (відносно сторінки збору) */
+  altLang: { code: 'en', label: 'EN', title: 'English version', href: '../en/zbir-lnmu/' },
   fund: {
     name: 'Благодійний фонд',
     nameAccent: '«Освіта. Наука. Медицина»',
@@ -30,10 +34,28 @@ window.CC_DATA = {
     ],
   },
   payment: {
-    recipient: 'Благодійна організація “Благодійний Фонд “Освіта. Наука. Медицина””',
-    qrLink: 'https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0JHQu9Cw0LPQvtC00ZbQudC90LAg0L7RgNCz0LDQvdGW0LfQsNGG0ZbRjyDigJzQkdC70LDQs9C-0LTRltC50L3QuNC5INCk0L7QvdC0IOKAnNCe0YHQstGW0YLQsC4g0J3QsNGD0LrQsC4g0JzQtdC00LjRhtC40L3QsOKAneKAnQpVQTQ2MzM5NTAwMjYwMDQwMTgzNjc2OTAwMDAwMQpVQUgwCjQ2MjM3NTM4CgoK0JHQu9Cw0LPQvtC00ZbQudC90LjQuSDQstC90LXRgdC-0LoKCg',
+    recipient: 'Благодійна організація «Благодійний Фонд «Освіта. Наука. Медицина»»',
+    qrLink: 'https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0JHQu9Cw0LPQvtC00ZbQudC90LAg0L7RgNCz0LDQvdGW0LfQsNGG0ZbRjyDCq9CR0LvQsNCz0L7QtNGW0LnQvdC40Lkg0KTQvtC90LQgwqvQntGB0LLRltGC0LAuINCd0LDRg9C60LAuINCc0LXQtNC40YbQuNC90LDCu8K7ClVBNDYzMzk1MDAyNjAwNDAxODM2NzY5MDAwMDAxClVBSDAKNDYyMzc1MzgKCgrQkdC70LDQs9C-0LTRltC50L3QuNC5INCy0L3QtdGB0L7QuiDQtNC70Y8g0LfQtNGW0LnRgdC90LXQvdC90Y8g0YHRgtCw0YLRg9GC0L3QvtGXINC00ZbRj9C70YzQvdC-0YHRgtGWINCR0LvQsNCz0L7QtNGW0LnQvdC-0LPQviDRhNC-0L3QtNGDCgo',
     iban: 'UA46 3395 0026 0040 1836 7690 0000 1',
-    purpose: 'Благодійний внесок',
+    purpose: 'Благодійний внесок для здійснення статутної діяльності Благодійного фонду',
+    /* Перекази з-за кордону (SWIFT). Значення — точно як у довідці банку, латиницею. */
+    foreign: {
+      beneficiary: 'Charity organization «Charity Foundation «Education. Science. Medicine»»',
+      address: '8/60 Pid Goloskom str., Lviv, Ukraine',
+      bank: 'TASCOMBANK JSC, 30 S.PETLYURY STR., KYIV, 01032, UKRAINE',
+      swift: 'MUNIUA22XXX',
+      purpose: 'Charitable donation',
+      accounts: {
+        usd: { iban: 'UA49 3395 0026 0030 1836 7690 0000 0', intermediaries: [
+          { bank: 'The Bank of New York Mellon, New York, USA', swift: 'IRVTUS3NXXX' },
+          { bank: 'Raiffeisen Bank International AG, Vienna, Austria', swift: 'RZBAATWWXXX' },
+        ] },
+        eur: { iban: 'UA43 3395 0026 0050 1836 7690 0000 2', intermediaries: [
+          { bank: 'Raiffeisen Bank International AG, Vienna, Austria', swift: 'RZBAATWWXXX' },
+          { bank: 'Deutsche Bank AG, Frankfurt am Main, Germany', swift: 'DEUTDEFFXXX' },
+        ] },
+      },
+    },
   },
   event: {
     badge: 'Благодійний вечір «Простір світла, гідності та підтримки»',
@@ -70,13 +92,76 @@ window.CC_DATA = {
       'Співпраця з ЛНМУ та Університетською лікарнею.',
     ],
   },
+  /* Тексти інтерфейсу */
+  ui: {
+    brandTop: 'Благодійний фонд',
+    brandName: 'Освіта · Наука · Медицина',
+    donate: 'Підтримати збір',
+    openMenu: 'Відкрити меню',
+    closeMenu: 'Закрити меню',
+    aboutBtn: 'Про збір',
+    cardPayLine: 'Переказ за QR — у будь-якому банку',
+    donors: (n) => {
+      const a = Math.abs(n) % 100, b = a % 10;
+      if (a > 10 && a < 20) return 'донорів';
+      if (b === 1) return 'донор';
+      return b >= 2 && b <= 4 ? 'донори' : 'донорів';
+    },
+    cardNote: 'Неприбуткова організація. Кошти спрямовуються виключно на створення клініки.',
+    fundDocs: 'Документи фонду',
+    currency: 'грн',
+    money: (s) => s + ' грн',
+    goal: (s) => 'мета ' + s + ' грн',
+    underOnePct: 'менше 1%',
+    aboutEyebrow: 'Про збір',
+    premises: 'Поточний стан приміщення майбутньої клініки',
+    fundsGo: { h: 'Куди підуть кошти', p: 'Високотехнологічне обладнання операційного блоку, мікрохірургічні системи, сучасний інфекційний контроль і безпечні умови для надскладних втручань.' },
+    capabilitiesTitle: 'Це дозволить',
+    contactsEyebrow: 'Контакти',
+    contactsTitle: 'Маєте питання чи хочете долучитися?',
+    contactsText: 'Напишіть нам — відповімо щодо збору, партнерства або звітності.',
+    joinTitle: 'Долучитися до збору',
+    joinText: 'Кожен внесок наближає мету',
+    footerName: 'Благодійний фонд',
+    footerNameAccent: '«Освіта. Наука. Медицина»',
+    footerText: 'Підтримуємо освіту, науку та медицину задля сучасної допомоги пацієнтам і відновлення життя.',
+    copyright: '© 2026 БФ «Освіта. Наука. Медицина». Неприбуткова організація. ЄДРПОУ 46237538.',
+    pay: {
+      title: 'Підтримати збір',
+      close: 'Закрити',
+      tabsLabel: 'Валюта переказу',
+      tabs: ['uah', 'usd', 'eur'],
+      tabNames: { uah: 'UAH · Україна', usd: 'USD', eur: 'EUR' },
+      openBank: 'Відкрити в застосунку банку',
+      qrAlt: 'QR-код для благодійного внеску',
+      qrHint: 'Відскануйте QR камерою або в застосунку свого банку.',
+      recipient: 'Одержувач',
+      edrpou: 'ЄДРПОУ',
+      purpose: 'Призначення платежу',
+      qrLinkHint: 'QR відкриває цю вкладку на телефоні — реквізити можна скопіювати звідти.',
+      foreignHint: 'Переказ з іноземного банку (SWIFT). Вводьте реквізити латиницею, як нижче.',
+      beneficiary: 'Отримувач (Beneficiary)',
+      address: 'Адреса отримувача',
+      bank: 'Банк отримувача',
+      swift: 'SWIFT банку отримувача',
+      intermediary: 'Банк-посередник',
+      intermediaryAlt: 'Або банк-посередник',
+      copy: 'Скопіювати',
+      copied: 'Скопійовано',
+      copyFailed: 'Не вдалося',
+      thanks: 'Дякуємо за підтримку!',
+    },
+  },
   documents: [
     { t: 'Статут фонду', m: 'PDF', file: 'statut-fondu.pdf' },
     { t: 'Виписка з ЄДР', m: 'PDF', file: 'vypyska-z-yedr.pdf' },
     { t: 'Витяг з Реєстру неприбуткових установ і організацій', m: 'PDF', file: 'vytiah-z-reiestru-neprybutkovykh.pdf' },
   ],
 };
-window.fmtUAH = (n) => n.toLocaleString('uk-UA').replace(/,/g, ' ');
+window.fmtUAH = (n) => {
+  const s = n.toLocaleString(window.CC_DATA.locale);
+  return window.CC_DATA.lang === 'uk' ? s.replace(/,/g, ' ') : s;
+};
 /* Живий лічильник: опублікована Google-таблиця (Файл → Поширити → Опублікувати
    в Інтернеті → CSV). Клієнт редагує клітинки — сайт підтягує цифри при кожному
    завантаженні. Рядки CSV: "зібрано,7000000" / "донорів,123" / "мета,20000000".
@@ -106,6 +191,6 @@ window.ccLoadCounter = async () => {
 window.ccLoadCounter();
 /* Resolve an asset: use the inlined blob (standalone bundle) when present,
    otherwise fall back to the relative path (live/dev). */
-window.ccRes = (id, path) => (window.__resources && window.__resources[id]) || path;
+window.ccRes = (id, path) => (window.__resources && window.__resources[id]) || (window.CC_ROOT || '') + path;
 /* Resolve a fund document in docs/ from the campaign page (one level below root) or the nested dev page. */
-window.ccDoc = (file) => (location.pathname.includes('/ui_kits/') ? '../../docs/' : '../docs/') + file;
+window.ccDoc = (file) => (window.CC_ROOT || (location.pathname.includes('/ui_kits/') ? '../../' : '../')) + 'docs/' + file;

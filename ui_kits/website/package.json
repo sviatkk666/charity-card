@@ -7,6 +7,7 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "preact": "^11.1.0",
-    "preact-render-to-string": "^6.8.2"
+    "preact-render-to-string": "^6.8.2",
+    "qrcode": "^1.5.4"
   }
 }
