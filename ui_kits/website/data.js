@@ -38,13 +38,14 @@ window.CC_DATA = {
     qrLink: 'https://bank.gov.ua/qr/QkNECjAwMgoxClVDVAoK0JHQu9Cw0LPQvtC00ZbQudC90LAg0L7RgNCz0LDQvdGW0LfQsNGG0ZbRjyDCq9CR0LvQsNCz0L7QtNGW0LnQvdC40Lkg0KTQvtC90LQgwqvQntGB0LLRltGC0LAuINCd0LDRg9C60LAuINCc0LXQtNC40YbQuNC90LDCu8K7ClVBNDYzMzk1MDAyNjAwNDAxODM2NzY5MDAwMDAxClVBSDAKNDYyMzc1MzgKCgrQkdC70LDQs9C-0LTRltC50L3QuNC5INCy0L3QtdGB0L7QuiDQtNC70Y8g0LfQtNGW0LnRgdC90LXQvdC90Y8g0YHRgtCw0YLRg9GC0L3QvtGXINC00ZbRj9C70YzQvdC-0YHRgtGWINCR0LvQsNCz0L7QtNGW0LnQvdC-0LPQviDRhNC-0L3QtNGDCgo',
     iban: 'UA46 3395 0026 0040 1836 7690 0000 1',
     purpose: 'Благодійний внесок для здійснення статутної діяльності Благодійного фонду',
-    /* Перекази з-за кордону (SWIFT). Значення — точно як у довідці банку, латиницею. */
+    /* Перекази з-за кордону (SWIFT). Значення — з довідки банку, латиницею.
+       Назва отримувача без лапок: набір символів SWIFT не містить « » і ", банк-відправник може відхилити переказ. */
     foreign: {
-      beneficiary: 'Charity organization «Charity Foundation «Education. Science. Medicine»»',
+      beneficiary: 'Charity organization Charity Foundation Education. Science. Medicine',
       address: '8/60 Pid Goloskom str., Lviv, Ukraine',
       bank: 'TASCOMBANK JSC, 30 S.PETLYURY STR., KYIV, 01032, UKRAINE',
       swift: 'MUNIUA22XXX',
-      purpose: 'Charitable donation',
+      purpose: 'Charitable donation for the implementation of statutory activities of the Charitable foundation',
       accounts: {
         usd: { iban: 'UA49 3395 0026 0030 1836 7690 0000 0', intermediaries: [
           { bank: 'The Bank of New York Mellon, New York, USA', swift: 'IRVTUS3NXXX' },
